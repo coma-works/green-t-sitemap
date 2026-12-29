@@ -1,0 +1,64 @@
+/* 1. 変数 */
+:root {
+  --text: #1d2a24;
+  --muted: #5c6b63;
+  --line: #d5ddd8;
+  --accent: #14663f;
+  --soft: #f1f6f3;
+}
+
+/* 2. リセット・共通 */
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; color: var(--text); background: #fff; font: 15px/1.7 "Yu Gothic UI", "Hiragino Sans", Meiryo, sans-serif; }
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: 26px; }
+h2 { margin-bottom: 12px; font-size: 21px; }
+h3 { margin-bottom: 8px; font-size: 17px; }
+a { color: var(--accent); }
+main, .header, .footer { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+section { padding: 28px 0; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 7px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+thead th { background: var(--soft); white-space: nowrap; }
+button, input, select { padding: 6px 12px; border: 1px solid #87968e; border-radius: 4px; background: #fff; color: inherit; font: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.scroll { overflow-x: auto; }
+
+/* 3. ヘッダー */
+.header { padding-top: 32px; }
+.header p { color: var(--muted); }
+
+/* 集計 */
+.summary table { max-width: 820px; margin-top: 16px; }
+.summary td { font-variant-numeric: tabular-nums; }
+.summary tfoot { font-weight: 700; }
+
+/* サイトマップ */
+.map_tools { display: flex; gap: 8px; margin-bottom: 20px; }
+.map_columns { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+.map_columns > div { min-width: 0; }
+.tree, .tree ul { margin: 0; padding: 0; list-style: none; }
+.tree ul { margin-left: 9px; padding-left: 18px; border-left: 1px solid var(--line); }
+.tree li { padding: 3px 0; overflow-wrap: anywhere; }
+.tree code { margin-left: 8px; color: var(--muted); font-size: 12px; }
+.tree time { margin-left: 8px; color: var(--muted); font-size: 12px; }
+.tree summary { cursor: pointer; }
+.tree summary b { margin-left: 8px; color: var(--accent); font-size: 13px; }
+
+/* 全URL一覧 */
+.list_tools { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-bottom: 14px; }
+.list table { min-width: 940px; font-size: 14px; }
+.list td:nth-child(-n+3) { white-space: nowrap; }
+
+/* フッター */
+.footer { padding-bottom: 40px; color: var(--muted); font-size: 13px; }
+
+/* 4. レスポンシブ */
+@media (max-width: 860px) {
+  .map_columns { grid-template-columns: 1fr; }
+  main, .header, .footer { padding-right: 16px; padding-left: 16px; }
+}
+@media print {
+  .map_tools, .list_tools { display: none; }
+}
