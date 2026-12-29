@@ -36,7 +36,7 @@ button { cursor: pointer; }
 
 /* サイトマップ */
 .map_tools { display: flex; gap: 8px; margin-bottom: 20px; }
-.map_columns { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+.map_columns { max-width: 900px; }
 .map_columns > div { min-width: 0; }
 .tree, .tree ul { margin: 0; padding: 0; list-style: none; }
 .tree ul { margin-left: 9px; padding-left: 18px; border-left: 1px solid var(--line); }
@@ -48,7 +48,8 @@ button { cursor: pointer; }
 
 /* 全URL一覧 */
 .list_tools { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-bottom: 14px; }
-.list table { min-width: 940px; font-size: 14px; }
+.list table { min-width: 760px; font-size: 14px; }
+.missing { margin-left: 8px; padding: 1px 6px; border: 1px solid #a04a00; border-radius: 3px; color: #a04a00; font-size: 12px; }
 .list td:nth-child(-n+3) { white-space: nowrap; }
 
 /* フッター */
@@ -56,7 +57,6 @@ button { cursor: pointer; }
 
 /* 4. レスポンシブ */
 @media (max-width: 860px) {
-  .map_columns { grid-template-columns: 1fr; }
   main, .header, .footer { padding-right: 16px; padding-left: 16px; }
 }
 @media print {
